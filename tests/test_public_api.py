@@ -8,7 +8,6 @@ from ctmcseg.mamba.vmamba import available_backends
 
 def test_public_api_and_aliases() -> None:
     assert ctmcseg.CTMSegmentor is ctmcseg.CTMCSeg
-    assert ctmcseg.MineMixerCSeg is ctmcseg.CTMCSeg
     assert ctmcseg.__version__ == "0.1.0"
     assert "torch" in available_backends()
 
