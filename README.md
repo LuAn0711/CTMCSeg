@@ -108,7 +108,7 @@ In evaluation mode, `edge_logits` and `skeleton_logits` are omitted. Apply
 The former research-code names remain valid aliases:
 
 ```python
-from ctmcseg import CTMSegmentor, MineMixerCSeg
+from ctmcseg import CTMSegmentor
 ```
 
 ## Structural loss
