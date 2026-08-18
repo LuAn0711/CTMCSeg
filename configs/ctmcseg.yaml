@@ -1,0 +1,44 @@
+model:
+  name: ctmcseg
+  in_channels: 3
+  num_classes: 1
+  # Optimized width allocation: retain shallow detail and cap the expensive deep stage.
+  embed_dims: [128, 256, 384, 512]
+  ssm_ratio: 1.0
+  depths: [1, 1, 1, 1]
+  progressive_stem: true
+  global_ratio: 0.5
+  decoder_dim: 64
+  degconv_nbins: 180
+  degconv_cell_size: [8, 8]
+  degconv_patch_grid: [2, 2]
+  use_overlap_degconv: [true, true, true, false]
+  degconv_modes: [overlap, overlap, overlap, identity]
+  local_bottleneck_cap: 192
+  global_bottleneck_cap: 512
+  attention_sr_ratios: [4, 2, 1, 1]
+  ffn_ratio: 2.0
+  texture_kernel_size: 7
+  use_aux_heads: true
+  full_resolution_fusion: false
+
+loss:
+  name: multi_task_structural
+  bce_ratio: 0.1667
+  dice_ratio: 0.8333
+  edge_ratio: 0.2
+  skeleton_ratio: 0.2
+  cldice_ratio: 0.1
+  skeleton_recall_ratio: 0.1
+  tversky_ratio: 0.2
+  tversky_alpha: 0.3
+  tversky_beta: 0.7
+  edge_width: 3
+  skeleton_iter: 8
+  hard_skeleton_target: true
+  dynamic_weighting:
+    enabled: true
+    warmup_epochs: 2
+    ramp_epochs: 8
+    decay_start_epoch: 35
+    min_factor: 0.5

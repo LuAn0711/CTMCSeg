@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use CTMCSeg in your work, please cite this software repository."
+type: software
+title: "CTMCSeg"
+version: 0.1.0
+date-released: 2026-08-16
+authors:
+  - name: "CTMCSeg contributors"
+license: MIT
